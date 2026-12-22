@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background:
+      radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.24) 0%, transparent 40%),
+      radial-gradient(circle at 88% 15%, rgba(139, 92, 246, 0.24) 0%, transparent 42%),
+      radial-gradient(circle at 75% 85%, rgba(6, 182, 212, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 20% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+      linear-gradient(180deg, #060e24 0%, #050b18 60%, #030712 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-navy-850/75 backdrop-blur-md border border-indigo-400/25 rounded-2xl shadow-lg transition-all duration-200;
+  }
+  .glass-card-hover {
+    @apply glass-card hover:border-cyan-400/55 hover:shadow-glow;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm text-white
+    bg-gradient-to-r from-electric-500 via-purple-500 to-cyan-500 hover:from-electric-400 hover:via-purple-400 hover:to-cyan-400
+    shadow-glow transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm text-slate-200
+    bg-navy-800/80 border border-slate-700/70 hover:border-cyan-400/50 hover:text-white transition-all duration-200;
+  }
+  .input-field {
+    @apply w-full px-3.5 py-2.5 rounded-xl bg-navy-900/90 border border-slate-700/70 text-slate-100
+    placeholder-slate-400 text-sm focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/40 transition;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050b18;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e3a6e;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+}

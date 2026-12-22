@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: skillvista_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-skillvista}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-skillvista_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-skillvista_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ../database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-skillvista} -d ${POSTGRES_DB:-skillvista_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: skillvista_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  backend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.backend
+    container_name: skillvista_backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-skillvista}:${POSTGRES_PASSWORD:-skillvista_pass}@postgres:5432/${POSTGRES_DB:-skillvista_db}
+      DATABASE_SYNC_URL: postgresql+psycopg://${POSTGRES_USER:-skillvista}:${POSTGRES_PASSWORD:-skillvista_pass}@postgres:5432/${POSTGRES_DB:-skillvista_db}
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2:3b}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-this-secret-in-production}
+      CORS_ORIGINS: http://localhost,http://localhost:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    container_name: skillvista_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:
+  ollama_data:

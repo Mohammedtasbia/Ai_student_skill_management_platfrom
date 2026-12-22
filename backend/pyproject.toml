@@ -1,0 +1,19 @@
+[project]
+name = "skillvista-backend"
+version = "1.0.0"
+description = "Backend API for SkillVista AI Student Skill Management Platform"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = [".", ".."]
+testpaths = ["../tests"]
